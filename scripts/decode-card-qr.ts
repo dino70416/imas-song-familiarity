@@ -15,9 +15,11 @@ import sharp from 'sharp';
 import jsQR from 'jsqr';
 import { parseAppleTrackId } from '../lib/apple';
 
+type SharpImage = ReturnType<typeof sharp>;
+
 const WIDTHS = [1200, 1800, 800, 2400];
 
-async function tryDecode(img: sharp.Sharp): Promise<string | null> {
+async function tryDecode(img: SharpImage): Promise<string | null> {
   // jsQR 吃 RGBA（4 通道），內部自己轉灰階；這裡只補 alpha，不要先 grayscale（會變 2 通道）
   const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   if (info.channels !== 4) throw new Error(`預期 4 通道，拿到 ${info.channels}`);

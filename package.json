@@ -21,6 +21,7 @@
     "seed:card-dates": "ts-node --project scripts/tsconfig.json scripts/seed-card-dates.ts",
     "sync:idol-images": "ts-node --project scripts/tsconfig.json scripts/sync-idol-images.ts",
     "fix:876": "ts-node --project scripts/tsconfig.json scripts/fix-876.ts",
+    "export:song-artists": "ts-node --project scripts/tsconfig.json scripts/export-song-artists.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "vitest run --config vitest.e2e.config.ts"
